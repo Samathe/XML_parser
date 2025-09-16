@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecbfx"
+version = "0.1.0"
+description = "ECB FX XML parser, analytics, CLI, and dashboard"
+requires-python = ">=3.10"
+authors = [{name="Your Name"}]
+license = {text = "MIT"}
+dependencies = [
+	"pandas>=2.0",
+	"numpy>=1.24",
+	"lxml>=5.1",
+	"click>=8.1",
+	"streamlit>=1.31",
+	"pyarrow>=14.0",
+	"plotly>=5.20",
+]
+
+[project.scripts]
+ecbfx = "ecbfx.cli:cli"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+select = ["E","F","I","N","B","UP"]
+ignore = []
+target-version = "py310"
+
+
