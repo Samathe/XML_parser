@@ -13,3 +13,4 @@ ENV PYTHONPATH=/app/src
 ENTRYPOINT ["python", "-m", "ecbfx.cli"]
 
 
+

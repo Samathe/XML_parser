@@ -40,3 +40,4 @@ def test_to_wide(tmp_path: Path) -> None:
 	assert pd.Timestamp("2024-10-02") in wide.index
 
 
+

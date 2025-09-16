@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from .io_xml import parse_ecb_xml, to_wide
-from .transform import ensure_tidy_dtypes, fill_calendar_gaps
+from ecbfx.io_xml import parse_ecb_xml, to_wide
+from ecbfx.transform import ensure_tidy_dtypes, fill_calendar_gaps
 
 
 @st.cache_data(show_spinner=False)

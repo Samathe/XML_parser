@@ -30,3 +30,4 @@ def test_add_rolling_stats() -> None:
 	assert any(c.endswith("_ma7") for c in stats.columns)
 
 
+

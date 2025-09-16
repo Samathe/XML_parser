@@ -17,8 +17,9 @@ class ParsedRate:
 
 
 def _iter_rates_from_xml_tree(root: etree._Element) -> Iterable[ParsedRate]:
-	# ECB structure: Envelope/Cube/Cube[@time]/Cube[@currency][@rate]
-	for time_node in root.findall('.//Cube[@time]'):
+	"""Iterate ECB rates, robust to namespaces by using local-name() in XPath."""
+	# Find all Cube nodes with a time attribute, regardless of namespace
+	for time_node in root.xpath('.//*[local-name()="Cube" and @time]'):
 		date_attr = time_node.attrib.get("time")
 		if not date_attr:
 			continue
@@ -26,7 +27,8 @@ def _iter_rates_from_xml_tree(root: etree._Element) -> Iterable[ParsedRate]:
 			date_val = pd.to_datetime(date_attr, format="%Y-%m-%d", utc=False)
 		except Exception:
 			continue
-		for rate_node in time_node.findall('./Cube'):
+		# Child cubes with currency/rate
+		for rate_node in time_node.xpath('./*[local-name()="Cube"]'):
 			cur = rate_node.attrib.get("currency")
 			rate_str = rate_node.attrib.get("rate")
 			if not cur or not rate_str:

@@ -23,3 +23,4 @@ def test_amount_conversions() -> None:
 	assert convert_ccy_to_eur(105, rate) == 100
 
 
+

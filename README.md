@@ -83,3 +83,4 @@ MIT
 Built a production-style FX analytics toolkit from the ECB’s historical XML reference rates: parsed XML to tidy pandas tables, exposed a Click CLI for conversion/KPIs/alerts, and shipped a Streamlit dashboard with trends, moving averages, volatility, and correlations. Includes tests, Dockerfile, and CI for reproducible analytics.
 
 
+
